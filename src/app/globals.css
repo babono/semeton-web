@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* Semeton palette — taken from the app's Theme.swift and asset catalog. */
+@theme {
+  --color-sage: #5f8284;
+  --color-mint: #6faa93;
+  --color-sand: #afaa83;
+  --color-ink: #1f5f52;
+  --color-deep: #0f2a23;
+  --color-sun: #f1e1c0;
+  --color-gold: #b08a4c;
+  --color-cream: #f6f3ea;
+  --color-paper: #fbfaf6;
+
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pop: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50% { transform: translateY(-12px) rotate(-0.5deg); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-deep);
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-deep);
+}
+
+/* The app's background: sage → mint → sand, with a warm sun glow bottom-right. */
+.bg-semeton {
+  background:
+    radial-gradient(60% 70% at 100% 100%, rgb(241 225 192 / 0.55), rgb(241 225 192 / 0) 70%),
+    linear-gradient(135deg, var(--color-sage), var(--color-mint) 50%, var(--color-sand));
+}
+
+/* Frosted "Liquid Glass" card. */
+.glass {
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.38);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 10px 30px -12px rgb(15 42 35 / 0.35);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* Long-form legal and help text. */
+.prose-semeton {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: rgb(15 42 35 / 0.82);
+}
+.prose-semeton h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--color-deep);
+  margin: 3rem 0 1rem;
+}
+.prose-semeton h3 {
+  font-weight: 600;
+  color: var(--color-deep);
+  margin: 1.75rem 0 0.5rem;
+}
+.prose-semeton p,
+.prose-semeton ul {
+  margin: 0 0 1.1rem;
+}
+.prose-semeton ul {
+  list-style: none;
+  padding: 0;
+}
+.prose-semeton li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.65rem;
+}
+.prose-semeton li::before {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  top: 0.7em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--color-mint);
+}
+.prose-semeton strong {
+  color: var(--color-deep);
+  font-weight: 600;
+}
+.prose-semeton a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(111 170 147 / 0.6);
+  text-underline-offset: 3px;
+}
+.prose-semeton a:hover {
+  text-decoration-color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
